@@ -1,0 +1,29 @@
+name: Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - solution
+    
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+      - uses: actions/checkout@v7
+        
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v6
+        
+      - name: Install dependencies
+        run: dotnet restore
+        
+      - name: Build
+        run: dotnet build --no-restore
+        
+      - name: Test
+        run: dotnet test --collect:"XPlat Code Coverage"
+        
+      - name: Install reportgenerator
+        uses: codebeltnet/dotnet-tool-install-reportgenerator@v1
