@@ -27,3 +27,12 @@ jobs:
         
       - name: Install reportgenerator
         uses: codebeltnet/dotnet-tool-install-reportgenerator@v1
+        
+      - name: Generate code coverage report
+        run: reportgenerator "-reports:**/coverage.cobertura.xml" "-targetdir:CoverageReport" "-reporttypes:HtmlInline"
+        
+      - name: Save artefact
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-coverage-report
+          path: 'CoverageReport'
