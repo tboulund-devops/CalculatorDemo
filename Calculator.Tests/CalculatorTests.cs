@@ -37,7 +37,7 @@ public class CalculatorTests
     {
         // Arrange
         var calculator = new Calculator();
-        int a = 2, b = 2;
+        int a = 4, b = 1; // MUTANT ALERT
 
         // Act
         var result = calculator.Multiply(a, b);
