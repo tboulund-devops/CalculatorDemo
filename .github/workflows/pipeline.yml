@@ -24,23 +24,28 @@ jobs:
         
       - name: Test
         run: dotnet test --no-build --collect:"XPlat Code Coverage" --results-directory ./TestResults
-        
-      - name: Merge coverage reports
-        uses: danielpalme/ReportGenerator-GitHub-Action@v5
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v5
         with:
-          reports: "TestResults/**/coverage.cobertura.xml"
-          targetdir: "CoverageReport"
-          reporttypes: "Cobertura"
+          token: ${{ secrets.CODECOV_TOKEN }}
         
-      - name: Coveralls
-        uses: coverallsapp/github-action@v2
-        with:
-          file: CoverageReport/Cobertura.xml
-          format: cobertura
-          
-      - name: Publish coverage in build summary # Only applicable if 'MarkdownSummaryGithub' or one of the other Markdown report types is generated
-        run: cat coveragereport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY # Adjust path and filename if necessary
-        shell: bash
+#      - name: Merge coverage reports
+#        uses: danielpalme/ReportGenerator-GitHub-Action@v5
+#        with:
+#          reports: "TestResults/**/coverage.cobertura.xml"
+#          targetdir: "CoverageReport"
+#          reporttypes: "Cobertura"
+#        
+#      - name: Coveralls
+#        uses: coverallsapp/github-action@v2
+#        with:
+#          file: CoverageReport/Cobertura.xml
+#          format: cobertura
+#          
+#      - name: Publish coverage in build summary # Only applicable if 'MarkdownSummaryGithub' or one of the other Markdown report types is generated
+#        run: cat coveragereport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY # Adjust path and filename if necessary
+#        shell: bash
         
 #      - name: Install reportgenerator
 #        uses: codebeltnet/dotnet-tool-install-reportgenerator@v1
