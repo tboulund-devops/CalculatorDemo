@@ -47,12 +47,12 @@ jobs:
           path: 'CoverageReport/**/*'
 
       - name: Install Stryker
-        run: dotnet tool install dotnet-stryker
+        run: dotnet tool install dotnet-stryker --tool-path "$RUNNER_TEMP/dotnet-tools"
 
       - name: Run mutation tests
         if: always()
         run: |
-          dotnet stryker 
+          "$RUNNER_TEMP/dotnet-tools/dotnet-stryker"
             --reporter html \
             --reporter markdown \
             --threshold-high 80 \
