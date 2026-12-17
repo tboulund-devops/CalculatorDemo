@@ -51,13 +51,25 @@ jobs:
 
       - name: Run mutation tests
         if: always()
-        run: >-
-          "$RUNNER_TEMP/dotnet-tools/dotnet-stryker"
+        run: |
+          "$RUNNER_TEMP/dotnet-tools/dotnet-stryker" \
+            --output StrykerOutput \
             --reporter html \
             --reporter markdown \
             --threshold-high 80 \
             --threshold-low 60 \
             --break-at 60
+
+      - name: Add mutation report to workflow summary
+        if: always()
+        run: cat StrykerOutput/reports/mutation-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload HTML mutation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-report-html
+          path: StrykerOutput/reports/mutation-report.html
 
       # - name: Run mutation tests
       #   if: always() # NEJ NEJ NEJ
