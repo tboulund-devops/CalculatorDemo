@@ -35,16 +35,16 @@ jobs:
       #       minimumCoverageThresholds:lineCoverage=80;
       #       minimumCoverageThresholds:branchCoverage=80
 
-      - name: Add coverage to workflow summary
-        if: always()
-        run: cat CoverageReport/Summary.md >> "$GITHUB_STEP_SUMMARY"
+      # - name: Add coverage to workflow summary
+      #   if: always()
+      #   run: cat CoverageReport/Summary.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Archive full report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-report
-          path: 'CoverageReport/**/*'
+      # - name: Archive full report
+      #   if: always()
+      #   uses: actions/upload-artifact@v7
+      #   with:
+      #     name: coverage-report
+      #     path: 'CoverageReport/**/*'
 
       - name: Install Stryker
         run: dotnet tool install dotnet-stryker --tool-path "$RUNNER_TEMP/dotnet-tools"
