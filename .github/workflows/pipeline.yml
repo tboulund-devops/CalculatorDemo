@@ -51,7 +51,7 @@ jobs:
 
       - name: Run mutation tests
         if: always()
-        run: |
+        run: >-
           "$RUNNER_TEMP/dotnet-tools/dotnet-stryker"
             --reporter html \
             --reporter markdown \
