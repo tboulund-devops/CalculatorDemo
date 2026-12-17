@@ -47,6 +47,7 @@ jobs:
           path: 'CoverageReport/**/*'
 
       - name: Run mutation tests
+        if: always() # NEJ NEJ NEJ
         id: stryker
         uses: lyndychivs/dotnet-stryker-action@v2
         with:
