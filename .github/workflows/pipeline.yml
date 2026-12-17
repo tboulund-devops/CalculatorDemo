@@ -23,38 +23,20 @@ jobs:
         run: dotnet build --no-restore
         
       - name: Test
-        run: dotnet test --no-build --collect:"XPlat Code Coverage" --results-directory ./TestResults
+        run: dotnet test --no-build --collect:"XPlat Code Coverage" --results-directory ./TestResult
 
-      - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v5
+      - name: Generate coverage report and check thresholds
+        uses: danielpalme/ReportGenerator-GitHub-Action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-        
-#      - name: Merge coverage reports
-#        uses: danielpalme/ReportGenerator-GitHub-Action@v5
-#        with:
-#          reports: "TestResults/**/coverage.cobertura.xml"
-#          targetdir: "CoverageReport"
-#          reporttypes: "Cobertura"
-#        
-#      - name: Coveralls
-#        uses: coverallsapp/github-action@v2
-#        with:
-#          file: CoverageReport/Cobertura.xml
-#          format: cobertura
-#          
-#      - name: Publish coverage in build summary # Only applicable if 'MarkdownSummaryGithub' or one of the other Markdown report types is generated
-#        run: cat coveragereport/SummaryGithub.md >> $GITHUB_STEP_SUMMARY # Adjust path and filename if necessary
-#        shell: bash
-        
-#      - name: Install reportgenerator
-#        uses: codebeltnet/dotnet-tool-install-reportgenerator@v1
-#        
-#      - name: Generate code coverage report
-#        run: reportgenerator "-reports:**/coverage.cobertura.xml" "-targetdir:CoverageReport" "-reporttypes:HtmlInline"
-#        
-#      - name: Save artefact
-#        uses: actions/upload-artifact@v7
-#        with:
-#          name: code-coverage-report
-#          path: 'CoverageReport'
+          reports: "TestResults/**/coverage.cobertura.xml"
+          targetdir: "CoverageReport"
+          reporttypes: "MarkdownSummaryGithub"
+          customSettings: >-
+            minimumCoverageThresholds:lineCoverage=100;
+            minimumCoverageThresholds:branchCoverage=80;
+            minimumCoverageThresholds:methodCoverage=100
+
+      - name: Add coverage to workflow summary
+        if: always()
+        shell: bash
+        run: cat CoverageReport/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
