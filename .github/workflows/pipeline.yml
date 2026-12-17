@@ -30,7 +30,7 @@ jobs:
         with:
           reports: "TestResults/**/coverage.cobertura.xml"
           targetdir: "CoverageReport"
-          reporttypes: "MarkdownSummaryGithub"
+          reporttypes: "Markdown"
           customSettings: >-
             minimumCoverageThresholds:lineCoverage=80;
             minimumCoverageThresholds:branchCoverage=80
