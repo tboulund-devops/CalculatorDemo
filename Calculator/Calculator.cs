@@ -6,7 +6,6 @@ public class Calculator
 {
     public int Absolute(int number)
     {
-        // Stryker disable once equality
         if (number < 0)
             number = -number;
 
@@ -20,7 +19,6 @@ public class Calculator
         return a * b;
     }
 
-    [ExcludeFromCodeCoverage(Justification = "Not needed for this demo")]
     public int Sum(int a, int b)
     {
         return a + b;
