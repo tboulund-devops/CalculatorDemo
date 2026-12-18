@@ -28,7 +28,7 @@ jobs:
 
       - parallel:
         - name: Generate coverage report and check thresholds
-          background: true
+          id: coverage-report
           uses: danielpalme/ReportGenerator-GitHub-Action@v5
           with:
             reports: "TestResults/**/coverage.cobertura.xml"
@@ -37,6 +37,9 @@ jobs:
             customSettings: >-
               minimumCoverageThresholds:lineCoverage=80;
               minimumCoverageThresholds:branchCoverage=80
+
+        - name: Wait for coverage report to finish
+          wait: coverage-report
 
         - name: Add coverage to workflow summary
           if: always()
@@ -49,12 +52,12 @@ jobs:
             name: coverage-report
             path: 'CoverageReport/**/*'
 
-      - parallel:
-        - name: Install Stryker
-          run: dotnet tool install dotnet-stryker --tool-path "$RUNNER_TEMP/dotnet-tools"
+      - name: Install Stryker
+        run: dotnet tool install dotnet-stryker --tool-path "$RUNNER_TEMP/dotnet-tools"
 
+      - parallel:
         - name: Run mutation tests
-          background: true
+          id: mutation-tests
           run: |
             "$RUNNER_TEMP/dotnet-tools/dotnet-stryker" \
               --output StrykerOutput \
@@ -63,6 +66,9 @@ jobs:
               --threshold-high 80 \
               --threshold-low 60 \
               --break-at 60
+
+        - name: Wait for mutation tests to finish
+          wait: mutation-tests
 
         - name: Add mutation report to workflow summary
           if: always()
