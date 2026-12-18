@@ -15,7 +15,7 @@ public class Calculator
     public int Divide(int a, int b)
     {
         if (b == 0)
-            throw new DivideByZeroException();
+            throw new ArgumentOutOfRangeException();
 
         return a / b;
     }

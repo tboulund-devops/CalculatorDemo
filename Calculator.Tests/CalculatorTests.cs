@@ -27,7 +27,7 @@ public class CalculatorTests
         Action act = () => calculator.Divide(10, 0);
 
         // Assert
-        Assert.Throws<DivideByZeroException>(act);
+        Assert.Throws<ArgumentOutOfRangeException>(act);
     }
 
     [Fact]
