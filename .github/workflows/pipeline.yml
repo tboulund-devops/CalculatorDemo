@@ -46,9 +46,9 @@ jobs:
               --output StrykerOutput \
               --reporter html \
               --reporter markdown \
-              --threshold-high 80 \
-              --threshold-low 60 \
-              --break-at 60
+              --threshold-high 90 \
+              --threshold-low 75 \
+              --break-at 75
 
       - name: Add coverage to workflow summary
         if: always()
