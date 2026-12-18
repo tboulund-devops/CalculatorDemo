@@ -16,20 +16,20 @@ public class CalculatorTests
         // Assert
         Assert.Equal(4, result);
     }
+
     [Fact]
     public void Divide_ZeroDivisorThrows()
     {
         // Arrange
         var calculator = new Calculator();
-    
+
         // Act
         Action act = () => calculator.Divide(10, 0);
-    
+
         // Assert
         Assert.Throws<DivideByZeroException>(act);
     }
-    
-    
+
     [Fact]
     public void Absolute_ReturnsPositive()
     {
